@@ -1,0 +1,132 @@
+﻿[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ragent.ai:bootstrap:jar:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 169, column 21
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-surefire-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 192, column 21
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ragent.ai:framework:jar:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 169, column 21
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-surefire-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 192, column 21
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ragent.ai:infra-ai:jar:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 169, column 21
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-surefire-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 192, column 21
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ragent.ai:mcp-server:jar:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 169, column 21
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-surefire-plugin is missing. @ com.ragent.ai:ragent:0.0.1-SNAPSHOT, D:\��������\agent-test\pom.xml, line 192, column 21
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ragent.ai:ragent:pom:0.0.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ line 169, column 21
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-surefire-plugin is missing. @ line 192, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ragent-ai                                                          [pom]
+[INFO] framework                                                          [jar]
+[INFO] infra-ai                                                           [jar]
+[INFO] bootstrap                                                          [jar]
+[INFO] mcp-server                                                         [jar]
+[INFO] 
+[INFO] ----------------------< com.ragent.ai:ragent >-----------------------
+[INFO] Building ragent-ai 0.0.1-SNAPSHOT                                  [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-4: The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-4 requires Maven version 4.0.0-rc-4
+[INFO] Latest version of plugin org.apache.maven.plugins:maven-compiler-plugin failed compatibility check
+[INFO] Looking for compatible RELEASE version of plugin org.apache.maven.plugins:maven-compiler-plugin
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-3: The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-3 requires Maven version 4.0.0-rc-4
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-2: The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-2 requires Maven version 4.0.0-rc-2
+[WARNING] Ignoring incompatible plugin version 4.0.0-beta-1: The plugin org.apache.maven.plugins:maven-compiler-plugin:4.0.0-beta-1 requires Maven version 4.0.0-beta-3
+[INFO] Selected plugin org.apache.maven.plugins:maven-compiler-plugin:3.15.0
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ ragent ---
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ ragent ---
+[INFO] 
+[INFO] ---------------------< com.ragent.ai:framework >---------------------
+[INFO] Building framework 0.0.1-SNAPSHOT                                  [2/5]
+[INFO]   from framework\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ framework ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ framework ---
+[WARNING] Using platform encoding (GBK actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ framework ---
+[INFO] 
+[INFO] ---------------------< com.ragent.ai:infra-ai >----------------------
+[INFO] Building infra-ai 0.0.1-SNAPSHOT                                   [3/5]
+[INFO]   from infra-ai\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ infra-ai ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ infra-ai ---
+[WARNING] Using platform encoding (GBK actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory D:\��������\agent-test\infra-ai\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ infra-ai ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ infra-ai ---
+[INFO] 
+[INFO] ---------------------< com.ragent.ai:bootstrap >---------------------
+[INFO] Building bootstrap 0.0.1-SNAPSHOT                                  [4/5]
+[INFO]   from bootstrap\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ bootstrap ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bootstrap ---
+[WARNING] Using platform encoding (GBK actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 14 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bootstrap ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 355 source files with javac [debug parameters target 17] to target\classes
+[INFO] /D:/��������/agent-test/bootstrap/src/main/java/com/ragent/ai/ragent/ingestion/util/JsonResponseParser.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/��������/agent-test/bootstrap/src/main/java/com/ragent/ai/ragent/ingestion/util/JsonResponseParser.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ bootstrap ---
+[INFO] 
+[INFO] --------------------< com.ragent.ai:mcp-server >---------------------
+[INFO] Building mcp-server 0.0.1-SNAPSHOT                                 [5/5]
+[INFO]   from mcp-server\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:properties (default) @ mcp-server ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ mcp-server ---
+[WARNING] Using platform encoding (GBK actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ mcp-server ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- spotless:2.22.1:apply (default) @ mcp-server ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ragent-ai 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] ragent-ai .......................................... SUCCESS [  1.466 s]
+[INFO] framework .......................................... SUCCESS [  1.210 s]
+[INFO] infra-ai ........................................... SUCCESS [  0.183 s]
+[INFO] bootstrap .......................................... SUCCESS [ 13.780 s]
+[INFO] mcp-server ......................................... SUCCESS [  0.479 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.481 s
+[INFO] Finished at: 2026-04-15T15:12:22+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,197 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /api/ragent
+
+spring:
+  application:
+    name: ragent${unique-name:}-service
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:your_db_password_here}
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:ragent}?client_encoding=UTF8
+    hikari:
+      connection-timeout: 5000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      pool-name: RagentHikariPool
+
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:your_redis_password_here}
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
+  producer:
+    group: ragent-producer${unique-name:}_pg
+    send-message-timeout: 2000
+
+milvus:
+  uri: http://localhost:19530
+
+rag:
+  vector:
+    type: pg  # 可选 milvus / pg
+
+  default:
+    collection-name: rag_default_store
+    dimension: 1536
+    metric-type: COSINE
+
+  query-rewrite:
+    enabled: false
+    max-history-messages: 4
+    max-history-chars: 500
+
+  rate-limit:
+    global:
+      enabled: true
+      max-concurrent: 1
+      max-wait-seconds: 3
+      lease-seconds: 30
+      poll-interval-ms: 200
+
+  memory:
+    history-keep-turns: 4
+    summary-start-turns: 5
+    summary-enabled: true
+    ttl-minutes: 60
+    summary-max-chars: 200
+    title-max-length: 30
+
+  semaphore:
+    document-upload:
+      name: rag:document:upload
+      max-concurrent: 10
+      max-wait-seconds: 5
+      lease-seconds: 300
+
+  knowledge:
+    schedule:
+      scan-delay-ms: 10000
+      lock-seconds: 900
+      batch-size: 20
+      min-interval-seconds: 60
+
+  mcp:
+    servers:
+      - name: default
+        url: http://localhost:9099
+
+  search:
+    channels:
+      vector-global:
+        confidence-threshold: 0.6
+        top-k-multiplier: 6
+      intent-directed:
+        min-intent-score: 0.4
+        top-k-multiplier: 2
+
+  trace:
+    enabled: true
+    max-error-length: 1000
+
+ai:
+  providers:
+    bailian:
+      url: ${BAILIAN_URL:https://dashscope.aliyuncs.com}
+      api-key: ${BAILIAN_API_KEY:your_bailian_api_key_here}
+      endpoints:
+        chat: /compatible-mode/v1/chat/completions
+        embedding: /compatible-mode/v1/embeddings
+        rerank: /api/v1/services/rerank/text-rerank/text-rerank
+    siliconflow:
+      url: ${SILICONFLOW_URL:https://api.siliconflow.cn}
+      api-key: ${SILICONFLOW_API_KEY:your_siliconflow_api_key_here}
+      endpoints:
+        chat: /v1/chat/completions
+        embedding: /v1/embeddings
+    deepseek:
+      url: ${DEEPSEEK_URL:https://api.deepseek.com}
+      api-key: ${DEEPSEEK_API_KEY:your_deepseek_api_key_here}
+      endpoints:
+        chat: /v1/chat/completions
+
+  selection:
+    failure-threshold: 2
+    open-duration-ms: 30000
+
+  stream:
+    message-chunk-size: 1
+
+  chat:
+    default-model: deepseek-chat
+    deep-thinking-model: deepseek-reasoner
+    candidates:
+      - id: qwen-plus
+        provider: bailian
+        model: qwen-plus-latest
+        priority: 1
+      - id: qwen3-max
+        provider: bailian
+        model: qwen3-max
+        supports-thinking: true
+        priority: 3
+      - id: deepseek-chat
+        provider: deepseek
+        model: deepseek-chat
+        priority: 1
+      - id: deepseek-reasoner
+        provider: deepseek
+        model: deepseek-reasoner
+        supports-thinking: true
+        priority: 2
+
+  embedding:
+    default-model: text-embedding-v1
+    candidates:
+      - id: text-embedding-v1
+        provider: bailian
+        model: text-embedding-v1
+        dimension: ${rag.default.dimension}
+        priority: 1
+
+  rerank:
+    default-model: qwen3-rerank
+    candidates:
+      - id: qwen3-rerank
+        provider: bailian
+        model: qwen3-rerank
+        priority: 1
+      - id: rerank-noop
+        provider: noop
+        model: noop
+        priority: 100
+
+rustfs:
+  url: ${RUSTFS_URL:http://localhost:9000}
+  access-key-id: ${RUSTFS_ACCESS_KEY:rustfsadmin}
+  secret-access-key: ${RUSTFS_SECRET_KEY:your_rustfs_secret_key_here}
+
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  is-concurrent: true
+  is-share: false
+  token-style: simple-uuid
+  is-log: false
+  is-print: false
+
+app:
+  demo-mode: false
+  links:
+    github: ""
+    docs: ""
+    bilibili: ""

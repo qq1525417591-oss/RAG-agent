@@ -1,0 +1,77 @@
+target/
+temp
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+!.idea/dictionaries/
+!.idea/inspectionProfiles/
+!.idea/scopes/
+!.idea/icon.png
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+scripts/logs/
+
+### Frontend ###
+node_modules/
+dist/
+.vite/
+frontend/.env
+frontend/.env.local
+
+### AI Tooling ###
+.claude/
+.trae/
+
+### Environment Variables (Sensitive) ###
+.env
+.env.local
+.env.*.local
+!.env.example
+
+### Application Config (Sensitive) ###
+bootstrap/src/main/resources/application.yaml
+bootstrap/target/classes/application.yaml
+
+### Docker Compose (Sensitive) ###
+docker-compose.yaml
+
+### Logs ###
+logs/
+*.log
+
+### Debug / Test Files ###
+TestPath.java
+build2.ps1
+build3.ps1
+run-build.ps1
+check_chunks.py
+check_doc.py
+check_product6.py
+mvn-out.txt
+mvn-out2.txt
